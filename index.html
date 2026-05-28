@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Compras</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Lista prática</p>
+      <h1>Lista de Compras</h1>
+      <p class="hero-text">Adicione, filtre e organize seus itens de forma rápida.</p>
+    </section>
+
+    <section class="card card-controls">
+      <form id="shopping-form" class="form">
+        <label for="item-input">Novo item</label>
+        <div class="field-row">
+          <input
+            type="text"
+            id="item-input"
+            placeholder="O que precisa comprar?"
+            autocomplete="off"
+          />
+          <input
+            type="number"
+            id="price-input"
+            placeholder="Preço (opcional)"
+            step="0.01"
+            min="0"
+            autocomplete="off"
+          />
+          <button type="submit">Adicionar</button>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <label for="search-input">Buscar</label>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar item"
+          autocomplete="off"
+        />
+
+        <label for="filter-select">Filtrar</label>
+        <select id="filter-select">
+          <option value="all">Todos</option>
+          <option value="active">Apenas ativos</option>
+          <option value="completed">Comprados</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card card-list">
+      <div class="list-header">
+        <div>
+          <span id="item-count">0 itens</span>
+          <span id="total-price" class="total-price">Total: R$ 0,00</span>
+        </div>
+        <div class="list-actions">
+          <button id="clear-completed-button" class="secondary-btn">Limpar Comprados</button>
+          <button id="clear-button" class="clear-btn">Limpar Tudo</button>
+        </div>
+      </div>
+
+      <ul id="shopping-list" class="shopping-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
